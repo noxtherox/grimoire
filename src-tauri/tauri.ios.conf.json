@@ -9,15 +9,14 @@
       {
         "label": "main",
         "title": "Grimoire",
-        "url": "/mobile",
-        "disableInputAccessoryView": true
+        "url": "/mobile"
       }
     ]
   },
   "bundle": {
     "resources": [],
     "iOS": {
-      "minimumSystemVersion": "17.0"
+      "minimumSystemVersion": "16.0"
     }
   }
 }

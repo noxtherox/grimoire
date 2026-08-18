@@ -102,8 +102,7 @@
       "debugApplicationIdSuffix": ".debug"
     },
     "iOS": {
-      "minimumSystemVersion": "17.0",
-      "bundleVersion": "31",
+      "minimumSystemVersion": "16.0",
       "infoPlist": "Info.ios.plist"
     }
   },

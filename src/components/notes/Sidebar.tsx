@@ -83,7 +83,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ThemeSettingsDialog } from "./ThemeSettingsDialog";
 import { TypeIcon } from "./TypeIcon";
-import { IconPickerDialog } from "./IconPickerDialog";
+import { EmojiPickerDialog } from "./EmojiPickerDialog";
 import { TypeCreationDialog } from "./TypeCreationDialog";
 import { getFileHubReference } from "@/lib/file-hubs";
 
@@ -700,10 +700,9 @@ export function Sidebar({
         onDefaultNoteTypeChange={onDefaultNoteTypeChange}
         onHideSubtypeNotesChange={onHideSubtypeNotesChange}
       />
-      <IconPickerDialog
+      <EmojiPickerDialog
         open={iconTarget !== null}
         typeName={iconTarget?.name ?? ""}
-        value={iconTarget ? typeIcons[typeKey(iconTarget.path)] : undefined}
         onOpenChange={(open) => {
           if (!open) setIconTarget(null);
         }}
