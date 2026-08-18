@@ -129,7 +129,7 @@ export class DesktopVault implements VaultBackend {
     };
   }
 
-  loadFiles(
+  private loadFiles(
     paths: string[],
     onFileLoaded?: (file: VaultFile) => void,
   ): Promise<VaultFile[]> {
