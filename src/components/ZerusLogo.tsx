@@ -1,11 +1,14 @@
 import type { ImgHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
-type ZerusLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src">;
+type ZerusLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src"> & {
+  tone?: "graphite" | "white" | "auto";
+};
 
 export function ZerusLogo({
   alt = "",
   className,
+  tone = "auto",
   ...props
 }: ZerusLogoProps) {
   const accessibilityProps = alt
@@ -17,18 +20,29 @@ export function ZerusLogo({
       {...accessibilityProps}
       className={cn("relative inline-block", className)}
     >
-      <img
-        {...props}
-        src="/zerus-logo.svg"
-        alt=""
-        className="grimoire-logo-light h-full w-full"
-      />
-      <img
-        {...props}
-        src="/zerus-logo-white.svg"
-        alt=""
-        className="grimoire-logo-dark h-full w-full"
-      />
+      {tone === "auto" ? (
+        <>
+          <img
+            {...props}
+            src="/zerus-logo.svg"
+            alt=""
+            className="grimoire-logo-light h-full w-full"
+          />
+          <img
+            {...props}
+            src="/zerus-logo-white.svg"
+            alt=""
+            className="grimoire-logo-dark h-full w-full"
+          />
+        </>
+      ) : (
+        <img
+          {...props}
+          src={tone === "white" ? "/zerus-logo-white.svg" : "/zerus-logo.svg"}
+          alt=""
+          className="h-full w-full"
+        />
+      )}
     </span>
   );
 }
